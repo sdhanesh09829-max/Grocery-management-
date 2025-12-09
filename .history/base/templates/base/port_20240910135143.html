@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <title>Side Menu Bar CSS</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="https://kit.fontawesome.com/51c8697504.js" crossorigin="anonymous"></script>
+</head>
+<style>
+  * {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-right: 25px;
+  position: relative; /* To allow the ::before pseudo-element for the white overlay effect */
+}
+
+/* Apply the frameless white effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('{% static "images/rit1.jpg" %}') no-repeat center center fixed; /* Background image */
+  background-size: cover;
+  filter: blur(5px) brightness(1.2); /* Soft blur and lightening for the frameless effect */
+  z-index: -1; /* Make sure the overlay is behind the content */
+}
+
+</style>
+<body>
+  <input type="checkbox" id="check">
+  <label for="check">
+    <i class="fas fa-bars" id="btn"></i>
+    <i class="fas fa-times" id="cancel"></i>
+  </label>
+  
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <header>Grocery Management</header>
+    <ul>
+      <li><a href="{% url 'dash_view' %}"><i class="fas fa-qrcode"></i>Dashboard</a></li>
+      <li><a href="{% url 'add_data' %}"><i class="fa-solid fa-plus"></i>Add Data</a></li>
+      <li><a href="{% url 'view_data' %}"><i class="fas fa-stream"></i>View</a></li>
+      <li><a href="{% url 'logout_out' %}"><i class="fa-solid fa-arrow-right-from-bracket"></i>Log Out</a></li>
+    </ul>
+  </div>
+
+  <!-- Section to center an image -->
+  <section class="center-image">
+    <div class="image-container">
+      <img src="{% static 'images/logo-wide.png' %}" alt="Centered Image">
+    </div>
+  </section>
+</body>
+</html>
+

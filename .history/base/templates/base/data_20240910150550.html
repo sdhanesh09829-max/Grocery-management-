@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Add Data</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+  <script src="https://kit.fontawesome.com/51c8697504.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+</head>
+<style>
+ 
+<body>
+  <input type="checkbox" id="check">
+  <label for="check">
+    <i class="fas fa-bars" id="btn"></i>
+    <i class="fas fa-times" id="cancel"></i>
+  </label>
+  
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <header>Grocery Management</header>
+    <ul>
+      <li><a href="{% url 'dash_view' %}"><i class="fas fa-qrcode"></i>Dashboard</a></li>
+      <li><a href="{% url 'add_data' %}"><i class="fa-solid fa-cart-shopping"></i>Add purchase Data</a></li>
+      <li><a href="{% url 'adddata' %}"><i class="fa-solid fa-plus"></i>Add Used Data</a></li>
+      <li><a href="{% url 'view_data' %}"><i class="fas fa-stream"></i>View</a></li>
+      <li><a href="{% url 'logout_out' %}"><i class="fa-solid fa-arrow-right-from-bracket"></i>Log Out</a></li>
+    </ul>
+  </div>
+  <section class="center-image">
+    <div class="image-container">
+      <img src="{% static 'images/logo-wide.png' %}" alt="Centered Image">
+    </div>
+  </section>
+
+  <!-- Container Box for the Form -->
+  <div class="container-box">
+    <h2>Grocery Management</h2>
+    <label class="upload-btn">
+      <input type="file" id="fileUpload" style="display:none;">
+      Upload File
+    </label>
+    
+    <!-- New Material Form Section -->
+    <section class="material-form-section">
+      <h3>Purchased Quantity</h3>
+      <div id="materialForm1">
+        <div class="material-entry">
+          <input type="date" class="material-date">
+          <input type="text" class="material-name" placeholder="Search for material">
+          <input type="number" class="material-quantity" placeholder="Enter Quantity" min="0">
+          <input type="text" class="material-quantity" placeholder="Enter Unit" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Rate" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Amount" min="0">
+          <button type="button" class="remove-material">Remove</button>
+        </div>
+      </div>
+      <button type="button" id="addMaterial1">Add Another Material</button>
+      <button type="button" id="submit">Submit</button>
+    </section>
+
+  <script>
+    // Sample material data (usually this would come from a database or API)
+    const materials = [
+        "Wheat", "Rice", "Sugar", "Flour", "Barley", "Corn", 
+        "Oats", "Soybeans", "Lentils", "Chickpeas", "Almonds",
+        "Cashews", "Pistachios", "Walnuts", "Peanuts", "Sunflower Seeds",
+        // ... Add all 260 materials
+    ];
+
+    // Initialize autocomplete on the first input of both sections
+    $(".material-name").autocomplete({
+        source: materials
+    });
+
+    // Add new material entry for the first section
+    $("#addMaterial1").click(function() {
+        const newEntry1 = `<div class="material-entry">
+          <input type="date" class="material-date">
+          <input type="text" class="material-name" placeholder="Search for material">
+          <input type="number" class="material-quantity" placeholder="Enter Starting kg" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Quantity" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Rate" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Amount" min="0">
+          <button type="button" class="remove-material">Remove</button>
+        </div>`;
+        $("#materialForm1").append(newEntry1);
+
+        // Reinitialize autocomplete on new inputs
+        $("#materialForm1 .material-name").last().autocomplete({
+            source: materials
+        });
+    });
+
+    // Add new material entry for the second section
+    $("#addMaterial").click(function() {
+        const newEntry2 = `<div class="material-entry">
+          <input type="date" class="material-date">
+          <input type="text" class="material-name" placeholder="Search for material">
+          <input type="number" class="material-quantity" placeholder="Enter Starting kg" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Quantity" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Rate" min="0">
+          <input type="number" class="material-quantity" placeholder="Enter Amount" min="0">
+          <button type="button" class="remove-material">Remove</button>
+        </div>`;
+        $("#materialForm").append(newEntry2);
+
+        // Reinitialize autocomplete on new inputs
+        $("#materialForm .material-name").last().autocomplete({
+            source: materials
+        });
+    });
+
+    // Remove material entry
+    $(document).on("click", ".remove-material", function() {
+        $(this).parent().remove();
+    });
+  </script>
+</body>
+</html>
